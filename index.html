@@ -12,10 +12,14 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <header>
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="4.5" rx=".75"/><path d="M5.25 9v9.75h13.5V9"/><path d="M9.75 13.5h4.5"/></svg>
-    <h1>Application modèle</h1>
-    <button id="btn-reglages" aria-label="Réglages"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2.1M12 18.9V21M4.2 7.5l1.8 1M18 15.5l1.8 1M4.2 16.5l1.8-1M18 8.5l1.8-1M3 12h2.1M18.9 12H21"/><circle cx="12" cy="12" r="3.4"/></svg></button>
+  <header class="entete">
+    <div class="entete-interieur">
+      <div class="marque">
+        <img src="icon.svg" alt="" width="22" height="22" />
+        <h1>Application modèle</h1>
+      </div>
+      <button id="btn-reglages" class="btn-reglages-haut" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.34 1.87l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.7 1.7 0 00-1.87-.34 1.7 1.7 0 00-1 1.55V21a2 2 0 11-4 0v-.09a1.7 1.7 0 00-1-1.55 1.7 1.7 0 00-1.87.34l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.7 1.7 0 00.34-1.87 1.7 1.7 0 00-1.55-1H3a2 2 0 110-4h.09a1.7 1.7 0 001.55-1 1.7 1.7 0 00-.34-1.87l-.06-.06a2 2 0 112.83-2.83l.06.06a1.7 1.7 0 001.87.34h.09a1.7 1.7 0 001-1.55V3a2 2 0 114 0v.09a1.7 1.7 0 001 1.55h.09a1.7 1.7 0 001.87-.34l.06-.06a2 2 0 112.83 2.83l-.06.06a1.7 1.7 0 00-.34 1.87v.09a1.7 1.7 0 001.55 1H21a2 2 0 110 4h-.09a1.7 1.7 0 00-1.55 1z"/></svg></button>
+    </div>
   </header>
 
   <main>
@@ -27,9 +31,9 @@
     </section>
   </main>
 
-  <footer id="pied">Application modèle · version 1.0.0<span id="pied-connexion"> · hors ligne</span></footer>
+  <footer id="pied">Application modèle · version 1.0.1<span id="pied-connexion"> · hors ligne</span></footer>
   <nav>
-    <button class="act" data-vue="accueil" aria-label="Vue principale"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.8V21h14V9.8"/></svg>Accueil</button>
+    <button class="act" data-vue="accueil" aria-label="Vue principale"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.8V21h14V9.8"/></svg><span>Accueil</span></button>
   </nav>
 
   <!-- Fenêtre Réglages (standard commun) -->
@@ -42,6 +46,12 @@
         <button data-theme-pref="light">Clair</button>
         <button data-theme-pref="system">Système</button>
       </div>
+      <label style="margin-top:14px">Export et import</label>
+      <div class="setlist">
+        <button id="btn-export" class="setrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 17v2h16v-2"/></svg><span class="sr-t"><b>Exporter la sauvegarde</b><span>JSON complet des données</span></span></button>
+        <label class="btn-fichier setrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9m-4 4 4-4 4 4M4 7V5h16v2"/></svg><span class="sr-t"><b>Importer une sauvegarde</b><span>Restaurer un fichier JSON</span></span><input type="file" id="btn-import" accept=".json,application/json" /></label>
+      </div>
+      <p class="aide">L'export contient l'application, la version, la date et les données. L'import remplace les données actuelles après confirmation.</p>
       <label style="margin-top:14px">Synchronisation GitHub</label>
       <div class="grille-reglages">
         <label for="gh-proprio">Propriétaire</label>
@@ -67,14 +77,6 @@
       </div>
       <div id="gh-statut" class="aide cachee"></div>
       <p class="aide">Jeton fine-grained (Contents : Read and write) stocké sur cet appareil.</p>
-      <label style="margin-top:14px">Export et import</label>
-      <div class="ligne-boutons">
-        <button id="btn-export" class="btn-sec">Exporter la sauvegarde (JSON)</button>
-      </div>
-      <div class="ligne-boutons">
-        <label class="coche-auto" style="flex:1"><input type="file" id="btn-import" accept=".json,application/json" style="display:none" /><span style="text-decoration:underline;cursor:pointer;color:var(--fg)">Importer une sauvegarde (JSON)</span></label>
-      </div>
-      <p class="aide">L'export contient l'application, la version, la date et les données. L'import remplace les données actuelles après confirmation.</p>
       <label style="margin-top:14px">Réinitialiser</label>
       <button id="btn-raz" class="btn-danger-plein">Effacer toutes les données</button>
       <p class="aide">Supprime définitivement toutes les données et réglages de cet appareil. Opération irréversible.</p>

@@ -1,9 +1,12 @@
 /* Trame « Modèle d'application » — squelette standard des applications web du projet.
    Conventions : APPV et le cache du service worker avancent ensemble (format X.Y.Z),
    chaque version porte un commentaire ci-dessous et une NOTES dans sw.js. */
+/* v1.0.1 : menus et visuel normalisés sur les trois applications : en-tête
+   standard avec pastille engrenage, bandeau aligné, export et import en
+   liste de réglages, section GitHub placée après l'export. */
 
 const APP = "Application modèle";
-const APPV = "1.0.0";
+const APPV = "1.0.1";
 const DATA_KEY = "modele-appli-v1";
 const THEME_KEY = "modele-appli-theme";
 const GH_KEY = "modele-appli-gh";

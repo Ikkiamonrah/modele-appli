@@ -1,5 +1,5 @@
-const CACHE = "modele-appli-1.0.0";
-const NOTES = "Création de la trame : squelette standard, charte commune, réglages, synchronisation GitHub, carte de mise à jour et indicateur hors ligne.";
+const CACHE = "modele-appli-1.0.1";
+const NOTES = "Menus et visuel normalisés sur les trois applications : en-tête avec pastille engrenage, bandeau, listes de réglages et ordre des sections.";
 const ASSETS = ["./", "./index.html", "./css/style.css", "./js/app.js", "./sw.js", "./manifest.webmanifest", "./icon.svg"];
 const CDN = /(^|\.)(cdn\.jsdelivr\.net|unpkg\.com|tessdata\.projectnaptha\.com)$/;
 

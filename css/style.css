@@ -58,19 +58,19 @@ body {
 
 button { cursor: pointer; font-family: inherit; }
 
-/* ---------- En-tête ---------- */
-header {
-  position: sticky; top: 0; z-index: 20;
-  display: flex; align-items: center; gap: 10px;
-  background: var(--headbg); border-bottom: var(--bl);
-  padding: 12px 16px;
-}
-header svg { flex: 0 0 auto; }
-header h1 { font-size: 17px; font-weight: 700; margin: 0; flex: 1; letter-spacing: .2px; }
-#btn-reglages {
-  background: none; border: none; color: var(--muted); padding: 6px; border-radius: 10px;
-}
-#btn-reglages:active { opacity: .7; }
+/* ---------- En-tête (standard commun : marque + pastille engrenage) ---------- */
+.entete { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px);
+  background: var(--headbg); padding: 14px 14px; display: flex; align-items: center; gap: 10px;
+  border-bottom: var(--bl); }
+.entete-interieur { display: contents; }
+.marque { display: flex; align-items: center; gap: 10px; }
+.marque img { width: 22px; height: 22px; border-radius: 8px; flex: 0 0 auto; }
+.marque h1 { font-size: 17px; margin: 0; font-weight: 650; letter-spacing: .3px; white-space: nowrap; }
+.btn-reglages-haut { background: var(--btnsec); color: var(--btnsectx); border: var(--bl); box-shadow: none;
+  border-radius: 12px; padding: 10px 14px; font-size: 14px; font-weight: 600; cursor: pointer;
+  display: flex; align-items: center; margin-left: auto; flex: 0 0 auto; }
+.btn-reglages-haut svg { width: 15px; height: 15px; }
+.btn-reglages-haut:active { opacity: .85; }
 
 /* ---------- Vue principale (à développer) ---------- */
 main { max-width: 760px; margin: 0 auto; padding: 16px; }
@@ -84,14 +84,15 @@ main { max-width: 760px; margin: 0 auto; padding: 16px; }
 nav {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
   display: flex; background: var(--navbg); border-top: var(--bl);
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(14px); padding-bottom: env(safe-area-inset-bottom);
 }
 nav button {
   flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
   background: none; border: none; color: var(--muted2);
-  font-size: 11px; padding: 8px 4px 7px;
+  font-size: 11px; padding: 9px 0 12px; cursor: pointer;
 }
-nav button.act { color: var(--accent); font-weight: 600; }
+nav button svg { width: 21px; height: 21px; }
+nav button.act { color: var(--mod); }
 footer {
   text-align: center; color: var(--muted2); font-size: 11px; letter-spacing: .3px;
   padding: 6px 0 4px; background: var(--navbg);
@@ -138,6 +139,22 @@ input[type="text"], input[type="password"] {
 .aide { font-size: 12px; color: var(--muted2); margin: 8px 0 0; line-height: 1.55; }
 #gh-statut { margin-top: 8px; }
 .cachee { display: none; }
+/* ---------- Listes de réglages (standard commun) ---------- */
+.setlist { border: var(--bl); border-radius: 14px; background: var(--card); overflow: hidden; }
+.setrow { display: flex; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer;
+  width: 100%; box-sizing: border-box; text-align: left; background: none; border: none;
+  border-bottom: var(--bl); font-size: 14px; font-family: inherit; margin: 0; border-radius: 0; }
+.setrow:last-child { border-bottom: none; }
+.setrow svg { width: 22px; height: 22px; color: var(--accent); fill: none;
+  stroke: currentColor; stroke-width: 1.5; flex: none; }
+.setrow .sr-t { flex: 1; min-width: 0; }
+.setrow .sr-t b { display: block; font-size: 14px; color: var(--fg); }
+.setrow .sr-t span { display: block; font-size: 12px; color: var(--muted);
+  line-height: 1.4; margin-top: 1px; }
+.setrow:active { background: var(--input); }
+.btn-fichier { position: relative; }
+.btn-fichier input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden;
+  margin: 0; padding: 0; border: none; }
 
 /* ---------- Boutons ---------- */
 .btn-primaire {

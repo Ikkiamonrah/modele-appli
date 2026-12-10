@@ -31,7 +31,7 @@
     </section>
   </main>
 
-  <footer id="pied">Application modèle · version 1.0.1<span id="pied-connexion"> · hors ligne</span></footer>
+  <footer id="pied">Application modèle · version 1.0.2<span id="pied-connexion"> · hors ligne</span></footer>
   <nav>
     <button class="act" data-vue="accueil" aria-label="Vue principale"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.8V21h14V9.8"/></svg><span>Accueil</span></button>
   </nav>
@@ -49,7 +49,8 @@
       <label style="margin-top:14px">Export et import</label>
       <div class="setlist">
         <button id="btn-export" class="setrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 17v2h16v-2"/></svg><span class="sr-t"><b>Exporter la sauvegarde</b><span>JSON complet des données</span></span></button>
-        <label class="btn-fichier setrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9m-4 4 4-4 4 4M4 7V5h16v2"/></svg><span class="sr-t"><b>Importer une sauvegarde</b><span>Restaurer un fichier JSON</span></span><input type="file" id="btn-import" accept=".json,application/json" /></label>
+        <button id="btn-import-btn" class="setrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9m-4 4 4-4 4 4M4 7V5h16v2"/></svg><span class="sr-t"><b>Importer une sauvegarde</b><span>Restaurer un fichier JSON</span></span></button>
+        <input type="file" id="btn-import" accept=".json,application/json" class="fichier-cache" />
       </div>
       <p class="aide">L'export contient l'application, la version, la date et les données. L'import remplace les données actuelles après confirmation.</p>
       <label style="margin-top:14px">Synchronisation GitHub</label>
@@ -83,6 +84,18 @@
       <label style="margin-top:14px">À propos</label>
       <p class="aide" id="apropos"></p>
       <div class="ligne-boutons"><button id="btn-fermer-reglages" class="btn-sec" style="width:100%">Fermer</button></div>
+    </div>
+  </div>
+
+  <!-- Fenêtre de confirmation interne (standard commun) -->
+  <div class="modale" id="modal-confirm" role="dialog" aria-modal="true" aria-labelledby="confirm-titre">
+    <div class="modale-contenu" style="width:min(420px,100%)">
+      <h3 id="confirm-titre"></h3>
+      <p class="aide" id="confirm-texte"></p>
+      <div class="ligne-boutons">
+        <button id="confirm-annuler" class="btn-sec" style="flex:1">Annuler</button>
+        <button id="confirm-ok" class="btn-primaire" style="flex:1">Confirmer</button>
+      </div>
     </div>
   </div>
 

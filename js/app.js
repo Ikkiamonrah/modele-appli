@@ -4,9 +4,13 @@
 /* v1.0.1 : menus et visuel normalisés sur les trois applications : en-tête
    standard avec pastille engrenage, bandeau aligné, export et import en
    liste de réglages, section GitHub placée après l'export. */
+/* v1.0.2 : alignement sur le standard publié de la famille : thème sombre
+   par défaut, fenêtre de confirmation interne à la place des boîtes natives
+   (confirmerInterne renvoie une promesse), cascade Échap confirmation puis
+   réglages, import par bouton avec champ de fichier masqué. */
 
 const APP = "Application modèle";
-const APPV = "1.0.1";
+const APPV = "1.0.2";
 const DATA_KEY = "modele-appli-v1";
 const THEME_KEY = "modele-appli-theme";
 const GH_KEY = "modele-appli-gh";
@@ -25,7 +29,7 @@ function sauvegarder() { localStorage.setItem(DATA_KEY, JSON.stringify(state)); 
 
 /* ---------- Thème ---------- */
 
-let themeMode = localStorage.getItem(THEME_KEY) || "system";
+let themeMode = localStorage.getItem(THEME_KEY) || "dark";
 
 function appliquerTheme() {
   const clair = themeMode === "light" || (themeMode === "system" && window.matchMedia("(prefers-color-scheme: light)").matches);
@@ -39,10 +43,33 @@ function appliquerTheme() {
 
 function toast(msg) {
   const t = document.getElementById("toast");
+  t.innerHTML = "";
   t.textContent = msg;
   t.classList.add("open");
   clearTimeout(toast._h);
   toast._h = setTimeout(() => t.classList.remove("open"), 2600);
+}
+
+/* ---------- Fenêtre de confirmation interne (standard commun) ----------
+   Remplace les boîtes natives, muettes dans une application installée
+   sur certains appareils (iOS). Retourne une promesse : true (Confirmer),
+   false (Annuler, Échap ou clic sur le voile). */
+var confirmResolue = null;
+
+function confirmerInterne(titre, texte) {
+  return new Promise((res) => {
+    confirmResolue = res;
+    document.getElementById("confirm-titre").textContent = titre;
+    document.getElementById("confirm-texte").textContent = texte;
+    document.getElementById("modal-confirm").classList.add("open");
+  });
+}
+
+function fermerConfirm(valeur) {
+  const m = document.getElementById("modal-confirm");
+  if (!m.classList.contains("open")) return;
+  m.classList.remove("open");
+  if (confirmResolue) { confirmResolue(valeur); confirmResolue = null; }
 }
 
 /* ---------- Synchronisation GitHub (standard commun) ----------
@@ -172,10 +199,13 @@ function importerSauvegarde(texte) {
   const data = JSON.parse(texte);
   const donnees = data && data.donnees !== undefined ? data.donnees : data;
   if (!donnees || typeof donnees !== "object") { toast("Fichier illisible."); return; }
-  if (!confirm("L'import remplace les données actuelles de cet appareil. Continuer ?")) return;
-  state = { items: Array.isArray(donnees.items) ? donnees.items : [] };
-  sauvegarder();
-  toast("Sauvegarde importée.");
+  const nb = Array.isArray(donnees.items) ? donnees.items.length : 0;
+  confirmerInterne("Importer la sauvegarde", "L'import remplace les données actuelles de cet appareil par les " + nb + " éléments du fichier. Continuer ?").then((ok) => {
+    if (!ok) return;
+    state = { items: Array.isArray(donnees.items) ? donnees.items : [] };
+    sauvegarder();
+    toast("Sauvegarde importée.");
+  });
 }
 
 /* ---------- Indicateur hors ligne ---------- */
@@ -222,7 +252,15 @@ function brancherEvenements() {
   document.getElementById("btn-reglages").onclick = ouvrirReglages;
   document.getElementById("btn-fermer-reglages").onclick = fermerReglages;
   document.getElementById("modal-reglages").addEventListener("click", (e) => { if (e.target.id === "modal-reglages") fermerReglages(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") fermerReglages(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (document.getElementById("modal-confirm").classList.contains("open")) fermerConfirm(false);
+    else fermerReglages();
+  });
+
+  document.getElementById("confirm-ok").onclick = () => fermerConfirm(true);
+  document.getElementById("confirm-annuler").onclick = () => fermerConfirm(false);
+  document.getElementById("modal-confirm").addEventListener("click", (e) => { if (e.target.id === "modal-confirm") fermerConfirm(false); });
 
   for (const b of document.querySelectorAll("#choix-theme button")) {
     b.onclick = () => { themeMode = b.dataset.themePref; localStorage.setItem(THEME_KEY, themeMode); appliquerTheme(); };
@@ -237,21 +275,25 @@ function brancherEvenements() {
   document.getElementById("gh-sauvegarde-auto").addEventListener("change", lireChampsGh);
 
   document.getElementById("btn-export").onclick = exporterSauvegarde;
+  document.getElementById("btn-import-btn").onclick = () => document.getElementById("btn-import").click();
   document.getElementById("btn-import").addEventListener("change", (ev) => {
-    const f = ev.target.files && ev.target.files[0];
+    const f = ev.target && ev.target.files && ev.target.files[0];
     if (!f) return;
+    ev.target.value = ""; /* réarmé d'emblée : une seconde sélection du même fichier redéclenche l'import */
     const rd = new FileReader();
-    rd.onload = () => { try { importerSauvegarde(String(rd.result)); } catch (e) { toast("Lecture du fichier impossible."); } ev.target.value = ""; };
+    rd.onload = () => { try { importerSauvegarde(String(rd.result)); } catch (e) { toast("Lecture du fichier impossible."); } };
     rd.readAsText(f);
   });
 
   document.getElementById("btn-raz").onclick = () => {
-    if (!confirm("Toutes les données et réglages de cet appareil seront définitivement effacés. Continuer ?")) return;
-    localStorage.removeItem(DATA_KEY);
-    localStorage.removeItem(GH_KEY);
-    state = { items: [] };
-    sauvegarder();
-    toast("Données effacées.");
+    confirmerInterne("Effacer toutes les données", "Toutes les données et réglages de cet appareil seront définitivement effacés. Continuer ?").then((ok) => {
+      if (!ok) return;
+      localStorage.removeItem(DATA_KEY);
+      localStorage.removeItem(GH_KEY);
+      state = { items: [] };
+      sauvegarder();
+      toast("Données effacées.");
+    });
   };
 
   document.getElementById("upLater").onclick = () => { document.getElementById("upCard").style.display = "none"; };

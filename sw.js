@@ -1,5 +1,5 @@
-const CACHE = "modele-appli-1.0.1";
-const NOTES = "Menus et visuel normalisés sur les trois applications : en-tête avec pastille engrenage, bandeau, listes de réglages et ordre des sections.";
+const CACHE = "modele-appli-1.0.2";
+const NOTES = "Charte graphique du référentiel des applications de la famille (surfaces translucides, halo d'arrière-plan, focus visible, navigation latérale sur grand écran), fenêtre de confirmation interne à la place des boîtes natives, et génération automatique des icônes d'installation par GitHub Actions.";
 const ASSETS = ["./", "./index.html", "./css/style.css", "./js/app.js", "./sw.js", "./manifest.webmanifest", "./icon.svg"];
 const CDN = /(^|\.)(cdn\.jsdelivr\.net|unpkg\.com|tessdata\.projectnaptha\.com)$/;
 

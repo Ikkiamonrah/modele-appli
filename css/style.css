@@ -1,59 +1,76 @@
 /* Trame « Modèle d'application » — charte graphique standard du projet.
-   Variables communes aux trois applications (Planning Famille, Gestion des tâches,
-   Collection Vinyle) : thème sombre par défaut, thème clair par [data-theme="light"]. */
+   Thème sombre par défaut, thème clair par [data-theme="light"].
+   v1.0.2 : alignement sur la charte commune publiée des applications de la
+   famille (Planning Famille, Gestion des tâches, Collection Vinyle, Suivi
+   Alcool, Notion) : palette et surfaces translucides du référentiel, halo
+   d'arrière-plan, boutons unifiés, champs de saisie standard, flou des
+   modales, focus visible, déclaration color-scheme et navigation latérale
+   sur grand écran. */
 
 :root {
+  color-scheme: dark;
   --bg: #0b0d14;
-  --fg: #e8eaf2;
-  --muted: #98a0b3;
-  --muted2: #6b7386;
-  --card: #14161f;
-  --line: #232941;
-  --input: #1a1d29;
-  --panel: #151824;
-  --overlay: rgba(4, 6, 12, .66);
+  --fg: #eceef4;
+  --muted: #8b93a7;
+  --muted2: #7d8499;
+  --card: rgba(255, 255, 255, .045);
+  --line: rgba(255, 255, 255, .09);
+  --input: rgba(255, 255, 255, .05);
+  --panel: #141826;
+  --overlay: rgba(5, 6, 10, .7);
   --accent: #8b5cf6;
   --accent2: #6366f1;
-  --accenttx: #ffffff;
-  --grad1: #8b5cf6;
-  --grad2: #6d5ae0;
-  --btnsec: #1e2231;
-  --btnsectx: #c9cede;
-  --headbg: #10131c;
-  --navbg: rgba(16, 19, 28, .96);
-  --toast: #1c2030;
+  --accenttx: #c4b5fd;
+  --grad1: #c4b5fd;
+  --grad2: #a5b4fc;
+  --btnsec: rgba(255, 255, 255, .07);
+  --btnsectx: #c6cbda;
+  --headbg: rgba(11, 13, 20, .75);
+  --navbg: rgba(11, 13, 20, .9);
+  --toast: #1d2232;
+  --glow1: rgba(139, 92, 246, .18);
+  --glow2: rgba(99, 102, 241, .12);
   --mod: #a78bfa;
   --bl: 1px solid var(--line);
 }
 
 [data-theme="light"] {
+  color-scheme: light;
   --bg: #f2f3f8;
-  --fg: #191d2b;
-  --muted: #5a6377;
-  --muted2: #8a92a6;
-  --card: #ffffff;
-  --line: #dfe3ee;
-  --input: #eef0f7;
+  --fg: #1b1e27;
+  --muted: #5b6373;
+  --muted2: #6a7183;
+  --card: rgba(20, 24, 38, .045);
+  --line: rgba(20, 24, 38, .14);
+  --input: rgba(20, 24, 38, .05);
   --panel: #ffffff;
-  --overlay: rgba(20, 24, 40, .38);
+  --overlay: rgba(28, 30, 40, .35);
   --accent: #8b5cf6;
   --accent2: #6366f1;
-  --accenttx: #ffffff;
-  --btnsec: #e8eaf4;
-  --btnsectx: #333a4e;
-  --headbg: #e9ebf4;
-  --navbg: rgba(242, 243, 248, .96);
+  --accenttx: #6d28d9;
+  --grad1: #7c3aed;
+  --grad2: #4f46e5;
+  --btnsec: rgba(20, 24, 38, .06);
+  --btnsectx: #3b4152;
+  --headbg: rgba(242, 243, 248, .8);
+  --navbg: rgba(242, 243, 248, .92);
   --toast: #ffffff;
-  --mod: #7c5ce0;
+  --glow1: rgba(139, 92, 246, .10);
+  --glow2: rgba(99, 102, 241, .07);
+  --mod: #7c3aed;
 }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 body {
-  background: var(--bg); color: var(--fg);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(1200px 600px at 80% -10%, var(--glow1), transparent 60%),
+              radial-gradient(900px 500px at -10% 30%, var(--glow2), transparent 55%),
+              var(--bg);
+  color: var(--fg);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
   font-size: 15px; line-height: 1.5;
-  padding-bottom: 92px;
+  min-height: 100vh;
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
 }
 
 button { cursor: pointer; font-family: inherit; }
@@ -72,8 +89,10 @@ button { cursor: pointer; font-family: inherit; }
 .btn-reglages-haut svg { width: 15px; height: 15px; }
 .btn-reglages-haut:active { opacity: .85; }
 
-/* ---------- Vue principale (à développer) ---------- */
+/* ---------- Vues (motif standard : une section .vue par vue du bandeau) ---------- */
 main { max-width: 760px; margin: 0 auto; padding: 16px; }
+.vue.cachee { display: none; }
+.vue h2 { font-size: 16px; font-weight: 700; margin: 2px 0 12px; }
 .vue-vide {
   background: var(--card); border: var(--bl); border-radius: 14px;
   padding: 26px 20px; text-align: center; color: var(--muted);
@@ -93,23 +112,20 @@ nav button {
 }
 nav button svg { width: 21px; height: 21px; }
 nav button.act { color: var(--mod); }
-footer {
-  text-align: center; color: var(--muted2); font-size: 11px; letter-spacing: .3px;
-  padding: 6px 0 4px; background: var(--navbg);
-  position: fixed; left: 0; right: 0; bottom: 54px; z-index: 24;
-}
-#pied-connexion { display: none; }
+footer { text-align: center; color: var(--muted2); font-size: 11px; letter-spacing: .3px; padding: 6px 0 18px; }
 
 /* ---------- Fenêtres et modales ---------- */
 .modale {
   position: fixed; inset: 0; z-index: 40; background: var(--overlay);
+  backdrop-filter: blur(4px);
   display: none; align-items: flex-end; justify-content: center;
 }
 .modale.open { display: flex; }
 .modale-contenu {
   background: var(--panel); border: var(--bl); border-radius: 18px 18px 0 0;
-  width: min(560px, 100%); max-height: 86vh; overflow-y: auto;
+  width: min(520px, 100%); max-height: 86vh; overflow-y: auto;
   padding: 18px 20px 22px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
 }
 @media (min-width: 640px) {
   .modale { align-items: center; }
@@ -127,10 +143,14 @@ footer {
 .choix-theme button.act { border-color: var(--accent); color: var(--accent); font-weight: 600; }
 .grille-reglages { display: grid; grid-template-columns: 1fr; gap: 8px; }
 .grille-reglages label { margin: 0; }
-input[type="text"], input[type="password"] {
+input[type="text"], input[type="password"], input[type="date"], input[type="time"], input[type="number"], select {
   background: var(--input); color: var(--fg); border: var(--bl);
-  border-radius: 10px; padding: 9px 12px; font-size: 14px; width: 100%;
+  border-radius: 11px; padding: 11px 12px; font-size: 15px; width: 100%;
+  font-family: inherit; outline: none;
 }
+input:focus, select:focus { border-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+input[type="date"], input[type="number"] { -webkit-appearance: none; appearance: none; }
 .ligne-boutons { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
 #btn-gh-envoyer, #btn-gh-recuperer { flex: 1; }
 .coche-auto { align-items: center; gap: 10px; margin-top: 10px; }
@@ -140,11 +160,11 @@ input[type="text"], input[type="password"] {
 #gh-statut { margin-top: 8px; }
 .cachee { display: none; }
 /* ---------- Listes de réglages (standard commun) ---------- */
-.setlist { border: var(--bl); border-radius: 14px; background: var(--card); overflow: hidden; }
+.setlist { border: var(--bl); border-radius: 14px; background: var(--card); overflow: hidden; position: relative; }
 .setrow { display: flex; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer;
   width: 100%; box-sizing: border-box; text-align: left; background: none; border: none;
   border-bottom: var(--bl); font-size: 14px; font-family: inherit; margin: 0; border-radius: 0; }
-.setrow:last-child { border-bottom: none; }
+.setrow:last-of-type { border-bottom: none; }
 .setrow svg { width: 22px; height: 22px; color: var(--accent); fill: none;
   stroke: currentColor; stroke-width: 1.5; flex: none; }
 .setrow .sr-t { flex: 1; min-width: 0; }
@@ -152,25 +172,28 @@ input[type="text"], input[type="password"] {
 .setrow .sr-t span { display: block; font-size: 12px; color: var(--muted);
   line-height: 1.4; margin-top: 1px; }
 .setrow:active { background: var(--input); }
-.btn-fichier { position: relative; }
-.btn-fichier input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden;
+.fichier-cache { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden;
   margin: 0; padding: 0; border: none; }
 
 /* ---------- Boutons ---------- */
 .btn-primaire {
-  background: linear-gradient(135deg, var(--grad1), var(--grad2));
-  color: var(--accenttx); border: none; border-radius: 12px;
-  padding: 10px 16px; font-size: 14px; font-weight: 600;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff; border: none; border-radius: 12px;
+  padding: 10px 14px; font-size: 14px; font-weight: 600;
+  box-shadow: 0 4px 16px rgba(139, 92, 246, .25);
 }
 .btn-sec {
   background: var(--btnsec); color: var(--btnsectx);
-  border: var(--bl); border-radius: 12px; padding: 10px 16px; font-size: 14px; font-weight: 500;
+  border: var(--bl); border-radius: 12px; padding: 10px 14px; font-size: 14px; font-weight: 600;
 }
 .btn-danger-plein {
-  background: #b4232a; color: #fff; border: none; border-radius: 12px;
-  padding: 10px 16px; font-size: 14px; font-weight: 600; width: 100%;
+  background: #e5484d; color: #fff; border: none; border-radius: 12px;
+  padding: 10px 14px; font-size: 14px; font-weight: 600; width: 100%;
+  box-shadow: 0 4px 16px rgba(229, 72, 77, .3);
 }
 .btn:active, button:active { opacity: .85; }
+.btn-discret { color: var(--mod); background: none; border: none; font-size: 13px; cursor: pointer; padding: 4px 12px 4px 0; }
+.btn-discret.btn-danger { color: #e5484d; }
 
 /* ---------- Carte « Mise à jour effectuée » ---------- */
 .upCard {
@@ -190,14 +213,51 @@ input[type="text"], input[type="password"] {
 .upBtns { display: flex; justify-content: flex-end; gap: 10px; }
 .upCard .btn { padding: 8px 14px; font-size: 13.5px; border-radius: 12px; border: none; }
 .upCard .btn.sec { background: var(--btnsec); color: var(--btnsectx); border: var(--bl); font-weight: 500; }
-.upCard .btn.main { background: linear-gradient(135deg, var(--grad1), var(--grad2)); color: var(--accenttx); font-weight: 600; }
+.upCard .btn.main { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; font-weight: 600; }
 
 /* ---------- Toast ---------- */
 #toast {
-  position: fixed; left: 50%; transform: translateX(-50%); bottom: 110px;
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 96px;
   background: var(--toast); color: var(--fg); border: var(--bl); border-radius: 12px;
   padding: 10px 16px; font-size: 13.5px; z-index: 50;
   opacity: 0; pointer-events: none; transition: opacity .25s;
   max-width: calc(100% - 32px);
 }
 #toast.open { opacity: 1; }
+
+/* v1.0.2 : bandeau compact sur smartphone étroit, puis navigation
+   latérale sur grand écran et bandeau latéral en paysage étroit,
+   comme les applications de la famille. */
+@media (max-width: 480px) {
+  nav button { font-size: 9.5px; }
+  nav button svg { width: 17px; height: 17px; }
+}
+@media (orientation: landscape) and (max-height: 550px) and (max-width: 1099px) {
+  body { padding: 0 0 8px calc(64px + env(safe-area-inset-left)); min-height: 100dvh; }
+  .entete { padding: 8px 12px; }
+  main { padding: 10px 12px; max-width: 100%; }
+  nav { left: 0; right: auto; top: 0; bottom: 0; width: 64px; flex-direction: column;
+    border-top: none; border-right: 1px solid var(--line);
+    padding: 10px 0 0 env(safe-area-inset-left); }
+  nav button { padding: 6px 0 7px; font-size: 9.5px; gap: 2px; }
+  nav button svg { width: 18px; height: 18px; }
+  #toast { bottom: 14px; }
+  footer { padding: 4px 0 12px; }
+}
+@media (min-width: 1100px) {
+  body { padding: 0 0 16px 168px; }
+  .entete { padding: 10px 18px; }
+  main { max-width: 1080px; }
+  nav { left: 0; right: auto; top: 0; bottom: 0; width: 168px; flex-direction: column;
+    justify-content: flex-start; gap: 4px; padding: 14px 10px;
+    border-top: none; border-right: 1px solid var(--line); }
+  nav button { flex: 0 0 auto; width: 100%; flex-direction: row; justify-content: flex-start;
+    gap: 10px; font-size: 12.5px; padding: 11px 12px; border-radius: 10px; }
+  nav button.act { background: rgba(139, 92, 246, .16); }
+  nav button svg { width: 20px; height: 20px; }
+  #toast { bottom: 24px; }
+  footer { padding: 6px 0 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

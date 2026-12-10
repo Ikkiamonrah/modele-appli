@@ -1,0 +1,34 @@
+# Génère les icônes PNG de l'application (icon-192.png, icon-512.png)
+# à partir de scripts/icones.js, puis les commite si elles ont changé.
+# Ces icônes sont requises par manifest.webmanifest et apple-touch-icon :
+# leur présence rend l'application installable depuis GitHub Pages.
+name: Icones PNG
+
+on:
+  push:
+    paths:
+      - "scripts/icones.js"
+      - ".github/workflows/icones.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generation des icones
+        run: node scripts/icones.js
+      - name: Commit des icones si necessaire
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add icon-192.png icon-512.png
+          if git diff --cached --quiet; then
+            echo "Icones inchangees."
+          else
+            git commit -m "Icones PNG regenerees"
+            git push
+          fi
